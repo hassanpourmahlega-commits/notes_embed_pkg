@@ -70,7 +70,52 @@ print("Input exists:", INPUT_CSV.exists())
 # Load notes
 # ============================================================
 df_raw = pd.read_csv(INPUT_CSV)
-df_raw = df_raw.head(3)
+#df_raw = df_raw.head(3)
+
+# ============================================================
+#  Define functions for cleaning text
+# ============================================================
+# regex pattern 
+def create_patterns():
+    patterns = [
+        (re.compile(r'   '), '\n'),
+        (re.compile(r'</paragraph><paragraph>'),'\n'),
+        (re.compile(r'</paragraph>'), '\n'),
+        (re.compile(r'<paragraph>'),'\n'),
+        (re.compile(r'\\par\\b0|\\b0\\par'),'\n'),
+        (re.compile(r'\\b0'),' '),
+        (re.compile(r'\\par'),'\n'),
+        (re.compile(r'\\[a-z]{1,32}(-?\d{1,10})?[ ]?'),''),
+        (re.compile(r"\\\'([0-9a-f]{2})'"),''),
+        (re.compile(r'[{}]'),''),
+        (re.compile(r'\\\n'),''),
+        (re.compile(r'<\?xml[^>]*\?>'),''),
+        (re.compile(r'<[^>]+>'),''),
+        (re.compile (r'[^\x00-\x7f]'),' '),
+        (re.compile( r'\n+\s*([A-Z][A-Z\s\/&]{2,}\s*)'), r'\n\1')
+    ]
+    return patterns
+
+# clean text
+def clean_text_pattern ( rtf_text, patterns):
+    if pd.isna(rtf_text):
+        return None
+    if not isinstance(rtf_text, str):
+        return None
+    text = str(rtf_text)
+    for pattern , replacement in patterns:
+        text = pattern.sub(replacement, text)
+    return text.strip()
+
+
+# ============================================================
+# Clean notes
+# ============================================================
+print (f"Cleaning Text in {TEXT_COL}")
+patterns = create_patterns()
+df['cleaned_text'] = df[TEXT_COL].apply(clean_text_pattern, patterns = patterns)
+TEXT_COL = 'cleaned_text' 
+
 # ============================================================
 # Load LLMs
 # ============================================================
