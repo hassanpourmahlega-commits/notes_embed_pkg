@@ -23,8 +23,7 @@ needs a lot of RAM.
 ## Configure
 Edit `config.yaml` with your model and data paths, column names and settings.
 Models are not included in this repo. You need to download them separately:
-- Summarizer: Qwen2.5-7B-Instruct medical summary (GGUF file)
-- Embedder 1: Qwen2.5-7B-Instruct medical summary (GGUF file)
+- Summarizer and Embedder 1: Qwen2.5-7B-Instruct medical summary (GGUF file)
 - Embedder 2: S-PubMedBert-MS-MARCO
 - Embedder 3: Bio_ClinicalBERT
 ## Run
