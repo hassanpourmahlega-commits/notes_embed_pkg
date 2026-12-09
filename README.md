@@ -10,7 +10,7 @@ Use the embeddings for downstream machine learning tasks.
 ## Setup
 Requires Python 3.10 or newer.
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/hassanpourmahlega-commits/notes_embed_pkg.git
 cd notes_embed_pkg
 pip install -r requirements.txt
 ```
