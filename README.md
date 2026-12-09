@@ -1,6 +1,12 @@
 # notes_embed_pkg
-Summarizes clinic notes with a local GGUF LLM (Qwen2.5-7B medical summary) and
-embeds them with S-PubMedBert-MS-MARCO and Bio_ClinicalBERT.
+This pipeline:
+1. Summarizes clinical notes using a locally hosted GGUF version of Qwen2.5-7B.
+2. Generates embeddings from the resulting summaries using:
+   - Qwen2.5-7B-Instruct
+   - S-PubMedBERT-MS-MARCO
+   - Bio_ClinicalBERT
+
+Use the embeddings for downstream machine learning tasks.
 ## Setup
 Requires Python 3.10 or newer.
 ```bash
