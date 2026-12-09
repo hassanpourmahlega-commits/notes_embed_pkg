@@ -1,6 +1,6 @@
 # notes_embed_pkg
 This pipeline:
-1. Cleans clinical notes text (removes rtf, XML, non-Ascii, and normalizes whitespace )
+1. Cleans clinical notes text by removing RTF/XML formatting, non-ASCII characters, and normalizing whitespace.
 2. Summarizes clinical notes using a locally hosted GGUF version of Qwen2.5-7B.
 3. Generates embeddings from the resulting summaries using:
    - Qwen2.5-7B-Instruct
