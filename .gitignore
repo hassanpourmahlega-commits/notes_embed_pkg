@@ -1,0 +1,10 @@
+*.csv
+*.gguf
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+models/
+data/
+results/
+.env
+config_local.yaml
