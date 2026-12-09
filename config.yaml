@@ -1,0 +1,27 @@
+# Edit these paths for your machine.
+cuda_visible_devices: "0"
+hf_home: ./models_cache
+models:
+ summarizer_gguf: ./models/your-summarizer-model.gguf
+ embedder_2: ./models/S-PubMedBert-MS-MARCO/
+ embedder_3: ./models/Bio_ClinicalBERT/
+columns:
+ text: cleaned_text
+ patient: PATIENT_CLINIC_NUMBER
+ drop_future: CLINICAL_TEXT_SUMMARIZED   # column that includes all notes used to summarize
+io:
+ input_dir: ./data/input/
+ output_dir: ./data/output/
+ file_name_1: file_name_before_number       # text before the file number
+ file_name_2: ""               # text after the file number (before .csv)
+ input_name: "{file_name_1}{file_number}{file_name_2}.csv"
+ output_name: "{file_name_1}{file_number}_summary_embedding.csv"
+llm:
+ max_context_tokens: 28000    # up to 128000
+ reserved_prompt_tokens: 900
+ reserved_output_tokens: 2000
+ chunk_overlap_tokens: 200
+ temperature: 0.0
+ top_p: 1.0
+ n_gpu_layers: -1             # use 0 for CPU only
+ verbose: true
