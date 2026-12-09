@@ -35,7 +35,7 @@ MODEL_PATH_3 = cfg["models"]["embedder_3"]
 
 # Columns
 TEXT_COL = cfg["columns"]["text"]
-PATIENT_COL = cfg["columns"]["patient"]
+PATIENT_COL = cfg["columns"]["patient_ID"]
 DROP_FUTURE_COL = cfg["columns"]["drop_future"]
 
 # Files

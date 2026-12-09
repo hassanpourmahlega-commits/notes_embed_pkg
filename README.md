@@ -1,6 +1,6 @@
 # notes_embed_pkg
 This pipeline:
-1. Cleans clinical notes text by removing RTF/XML formatting, non-ASCII characters, and normalizing whitespace.
+1. Cleans clinical notes text (removes rtf, XML, non-Ascii, and normalizes whitespace )
 2. Summarizes clinical notes using a locally hosted GGUF version of Qwen2.5-7B.
 3. Generates embeddings from the resulting summaries using:
    - Qwen2.5-7B-Instruct
@@ -29,7 +29,7 @@ Models are not included in this repo. You need to download them separately:
 - Embedder 3: Bio_ClinicalBERT
 ## Run
 ```bash
-python notes_embed.py 10                    # processes input part 10
+python notes_embed.py 10                    # processes input file number 10
 python notes_embed.py 10 my_config.yaml     # optional custom config
 ```
 Only the file number comes from the command. The input and output file names

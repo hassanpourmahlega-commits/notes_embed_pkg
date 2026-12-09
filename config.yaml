@@ -7,7 +7,7 @@ models:
  embedder_3: ./models/Bio_ClinicalBERT/
 columns:
  text: cleaned_text
- patient: PATIENT_CLINIC_NUMBER
+ patient_ID: PATIENT_CLINIC_NUMBER
  drop_future: CLINICAL_TEXT_SUMMARIZED   # column that includes all notes used to summarize
 io:
  input_dir: ./data/input/
